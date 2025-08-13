@@ -1,0 +1,131 @@
+#map {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+
+.start-marker, .end-marker {
+  .marker-content {
+    background: white;
+    padding: 2px 8px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+}
+
+.start-marker .marker-content {
+  border: 2px solid var(--ion-color-success);
+  color: var(--ion-color-success);
+}
+
+.end-marker .marker-content {
+  border: 2px solid var(--ion-color-danger);
+  color: var(--ion-color-danger);
+}
+
+.current-position-marker {
+  font-size: 30px;
+  text-align: center;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+}
+
+.info-bubble {
+  .info-bubble-content {
+    padding: 10px;
+    
+    h3 {
+      margin: 0 0 10px 0;
+      color: var(--ion-color-primary);
+      font-size: 16px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+    }
+    
+    .info-row {
+      display: flex;
+      margin-bottom: 5px;
+      
+      .info-label {
+        font-weight: bold;
+        width: 80px;
+        color: var(--ion-color-medium);
+      }
+      
+      .info-value {
+        flex: 1;
+      }
+    }
+    
+    .stats-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      
+      .stat-item {
+        text-align: center;
+        
+        .stat-label {
+          font-size: 12px;
+          color: var(--ion-color-medium);
+        }
+        
+        .stat-value {
+          font-weight: bold;
+          color: var(--ion-color-primary);
+        }
+      }
+    }
+  }
+}
+
+.info-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  
+  .info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    max-width: 90%;
+    
+    .info-item {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      
+      ion-icon {
+        font-size: 24px;
+        margin-right: 10px;
+      }
+      
+      .info-label {
+        font-size: 12px;
+        color: var(--ion-color-medium);
+      }
+      
+      .info-value {
+        font-weight: bold;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+
+.speed-label {
+  font-size: 14px;
+  margin-left: 5px;
+}

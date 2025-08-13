@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Trajet Appareil #{{deviceId}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleSimulation()">
+        <ion-icon [name]="isPlaying ? 'pause' : 'play'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="changeSpeed(1)" [color]="speedMultiplier === 1 ? 'secondary' : 'medium'">
+        <ion-icon name="speedometer"></ion-icon>
+        <span class="speed-label">1x</span>
+      </ion-button>
+      <ion-button (click)="changeSpeed(2)" [color]="speedMultiplier === 2 ? 'secondary' : 'medium'">
+        <span class="speed-label">2x</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div id="map"></div>
+
+  <div class="info-panel" *ngIf="gpsData.length > 0">
+    <div class="info-card">
+      <div class="info-item">
+        <ion-icon name="analytics" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Distance totale</div>
+          <div class="info-value">{{totalDistance}} km</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <ion-icon name="speedometer" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Vitesse moyenne</div>
+          <div class="info-value">{{averageSpeed}} km/h</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <ion-icon name="time" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Points de données</div>
+          <div class="info-value">{{gpsData.length}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
